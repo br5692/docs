@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steel Tide Design Doc</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2228;--mute:#5b6470;--line:#e2ddd3;--acc:#1f5fa8;--tag:#eef2f7;--dec:#1d7a46;--pro:#9a6a12}
+@media (prefers-color-scheme:dark){:root{--bg:#14171b;--card:#1c2026;--ink:#e7e9ec;--mute:#9aa3ad;--line:#2c323a;--acc:#6fa8ff;--tag:#232a33;--dec:#5fd39a;--pro:#e3b35c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 120px}h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mute);font-size:13px;margin-bottom:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+h2{font-size:15px;margin:0 0 6px;color:var(--acc)}p,ul{margin:4px 0}ul{padding-left:18px}li{margin:2px 0}
+.d{color:var(--dec);font-weight:600;font-size:12px}.p{color:var(--pro);font-weight:600;font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+textarea{width:100%;min-height:38px;margin-top:8px;border:1px dashed var(--line);border-radius:6px;background:var(--tag);color:var(--ink);font:13px/1.4 inherit;padding:6px;resize:vertical}
+textarea:focus{outline:2px solid var(--acc);border-style:solid}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:600 14px inherit;cursor:pointer}button.alt{background:var(--tag);color:var(--ink)}
+#st{color:var(--mute);font-size:12px;align-self:center}h3{font-size:14px;margin:18px 0 4px}
+.q b{display:block}
+</style></head><body><main>
+<h1>Steel Tide: design doc</h1>
+<div class="sub">12-08. <span class="d">DECIDED</span> = your ruling. <span class="p">PROPOSAL</span> = ours, overrule freely. Write notes under any section, press Save, then Export and paste it back to me.</div>
+
+<section data-id="game"><h2>The game</h2>
+<p>A pilot in a squad of up to 3 drops onto an alien planet overrun by a bug Tide. Hold the base on land, fly the mech as a jet over the sea to kill the sea boss, eject into the ion storm and kill the island boss on foot, then extract or stay for more risk. One game, endless planets.</p>
+<p><b>Pillars</b> <span class="p">PROPOSAL</span>: two bodies, two jobs (mech = ranged firepower and the sea boss; pilot = the horde, the storm, the island boss) · hordes everywhere · every boss at 8/10.</p></section>
+
+<section data-id="loop"><h2>Core loop</h2><ul>
+<li>One drop, 15 or 25 min <span class="d">DECIDED</span>: land (defend base, break hives) → sea (jet mech, sea boss every drop) → island (on foot, island boss) → extract.</li>
+<li>Or stay: threat and loot climb, a bank opens about every 5 min behind a boss or event; die and lose what is not banked.</li>
+<li>Between drops: the hangar, mods, pick the next planet.</li>
+<li>Variety is content, not new systems <span class="p">PROPOSAL</span>: each planet rolls a biome (one mechanic each), a layout, a mission card per stage, 1-2 modifiers and its bosses.</li></ul></section>
+
+<section data-id="mech-pilot"><h2>Mech and pilot</h2><ul>
+<li>Mech: walks on land, flies as a jet at sea (kept for the Acidrix). Primarily ranged <span class="d">DECIDED</span>: autocannon, missiles, siege, core beam, Missile Storm.</li>
+<li>Mech melee <span class="d">DECIDED</span>: timed shield guard, then ONE huge counter swing. All combos retired.</li>
+<li>Pilot: hybrid guns, holo shield, 2 flex skills, armor. Wrist uplink calls Air Support.</li></ul></section>
+
+<section data-id="content"><h2>Launch content</h2><ul>
+<li>Enemies: the swarm bug, Thresh, Lobber, sea skimmers, Thornback, plus elites that clear 8/10.</li>
+<li>Bosses: Acidrix (sea, mech) and the island boss (on foot).</li>
+<li>Biomes <span class="p">PROPOSAL</span>: desert plus at least one alien biome that passes 8/10; the rest become the first updates.</li></ul></section>
+
+<section data-id="coop-prog"><h2>Co-op and progression</h2><ul>
+<li>1-3 players, solo tuned as an equal, join in the hangar <span class="d">DECIDED</span>.</li>
+<li>Credits (lasting, paid on extract) · crystal (in-drop only) · monster materials (per elite and boss) <span class="d">DECIDED</span>.</li>
+<li>Mods: 2 slots per weapon and ability, ranked with materials, perk pick at rank 5; perks never have a downside.</li></ul></section>
+
+<section data-id="cut"><h2>Cut <span class="p">PROPOSAL</span></h2>
+<p>RTS / command layer · every other mode (PvP, arenas, Boss Rush, tower push) · ally navy, harbor, Titan call-ins incl. the Ocean Titan · camps and Surge · Land Rover and Breacher seat · skill trees and suit cores (mods replace them) · night drops, mech part swaps, new mech bodies · mech melee combos <span class="d">DECIDED</span>. Code stays on a branch.</p></section>
+
+<section data-id="ship"><h2>Engine, sound, launch</h2><ul>
+<li>Engine <span class="p">PROPOSAL</span>: stay on three.js through launch; decide on Unity 6 in 2028 for consoles. (Your lean was Unity: the call is yours.)</li>
+<li>Sound <span class="d">DECIDED</span>: ElevenLabs only. Short one-shots and seamless loops, no layering of long sounds, no reverb.</li>
+<li>Launch <span class="p">PROPOSAL</span>: Steam, late March 2027. Dec 17 playtest on today's build → Jan 15 cuts out, guard counter in → Feb 15 mods, banks, second biome → Mar 1 content lock.</li></ul></section>
+
+<section data-id="roadmap"><h2>3-year roadmap <span class="p">PROPOSAL</span></h2>
+<table><tr><th></th><th>2027</th><th>2028</th><th>2029</th></tr>
+<tr><td>Q1</td><td>Launch</td><td>Crystal caves, boss 5</td><td>Storm world, boss 8</td></tr>
+<tr><td>Q2</td><td>Rest of the 4 biomes, boss 3, 2 elites</td><td>Mech weapon, convoy missions</td><td>Mech weapon, season 5</td></tr>
+<tr><td>Q3</td><td>Jungle, escort missions, pilot gun</td><td>Season 3, boss 6, pilot gun</td><td>Campaign act 2, boss 9</td></tr>
+<tr><td>Q4</td><td>"1.0": campaign act 1, boss 4, season 1</td><td>Gas giant moon, boss 7</td><td>Console port (if ported), season 6</td></tr></table>
+<p>Every update is content through shared kits (enemy, boss, biome, layout, mission, weapon, mod, sound, season), never new code.</p></section>
+
+<h3>Decisions to overrule</h3>
+<section data-id="q1" class="q"><b>1. Keep the flying mech?</b> Yes: the Acidrix and the sea need it. Alt: a ground-only walker (drops the sea stage) · jet only over water.</section>
+<section data-id="q2" class="q"><b>2. Who fights the bosses?</b> Both, every drop: sea boss = mech, island boss = pilot. New bosses 2 mech : 1 on foot. Alt: one rotating boss per drop · every boss a mech fight.</section>
+<section data-id="q3" class="q"><b>3. What is cut?</b> The list above, RTS first; the base stays with fixed defenses you repair. Alt: keep a light command view · keep one arena mode.</section>
+<section data-id="q4" class="q"><b>4. Variety?</b> Per-planet roll: biome mechanic, layout, mission cards, modifiers, boss affixes. Alt: a fixed campaign playlist first · roll the stage order.</section>
+<section data-id="q5" class="q"><b>5. Engine?</b> three.js through launch, Unity decision in 2028. Alt: port right after the playtest, launch late 2027 · never port, WebGPU pass instead.</section>
+<section data-id="q6" class="q"><b>6. Launch date and scope?</b> Late March 2027; biomes are the flexible part. Alt: wait for all 4 biomes · free demo in March, launch Q2.</section>
+<section data-id="q7" class="q"><b>7. Progression?</b> Three resources as ruled; higher tiers from higher difficulty. Alt: cut crystal · no tiers.</section>
+<section data-id="q8" class="q"><b>8. Co-op?</b> 1-3 players; a dropped player can rejoin, no new joins mid-drop. Alt: mid-drop join · 4 players.</section>
+<section data-id="q9" class="q"><b>9. Flight sound?</b> 3 ElevenLabs loops (idle, cruise, boost) crossfaded by volume; after 2 more failed rounds you get options. Alt: small pitch changes allowed · one loop low under wind and sea.</section>
+<section data-id="q10" class="q"><b>10. What must launch ship so updates are content only?</b> The shared kits: enemy, boss, biome, layout, mission and modifier tables, weapon/mod/Air Support tables, sound path, season config, clip export. Alt: hand-build each update · build kits after launch.</section>
+</main>
+<div class="bar"><button id="save">Save notes</button><button id="exp">Export notes</button><button class="alt" id="dl">Download .md</button><span id="st"></span></div>
+<script>
+const K='st-gdd-1208-notes';
+const secs=[...document.querySelectorAll('section[data-id]')];
+let saved={};try{saved=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+secs.forEach(s=>{const t=document.createElement('textarea');t.placeholder='Your note on this section';t.value=saved[s.dataset.id]||'';t.dataset.id=s.dataset.id;s.appendChild(t);
+ t.addEventListener('input',()=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'});});
+const st=document.getElementById('st');
+function collect(){const o={};document.querySelectorAll('textarea').forEach(t=>{if(t.value.trim())o[t.dataset.id]=t.value.trim()});return o}
+function save(){try{localStorage.setItem(K,JSON.stringify(collect()));st.textContent='Saved in this browser.'}catch(e){st.textContent='Could not save here; use Export.'}}
+function text(){const o=collect();const title=id=>{const s=document.querySelector('section[data-id="'+id+'"]');return (s.querySelector('h2,b')||{}).textContent||id};
+ const lines=['Steel Tide design doc notes (12-08):',''];for(const id in o){lines.push('## '+title(id).trim());lines.push(o[id]);lines.push('')}
+ if(Object.keys(o).length===0)lines.push('(no notes)');return lines.join('\n')}
+document.getElementById('save').onclick=save;
+document.querySelectorAll('textarea').forEach(t=>t.addEventListener('change',save));
+document.getElementById('exp').onclick=async()=>{save();const s=text();try{await navigator.clipboard.writeText(s);st.textContent='Copied. Paste it to Claude.'}catch(e){prompt('Copy your notes:',s)}};
+document.getElementById('dl').onclick=()=>{save();const b=new Blob([text()],{type:'text/markdown'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='steel-tide-gdd-notes.md';a.click()};
+</script></body></html>
